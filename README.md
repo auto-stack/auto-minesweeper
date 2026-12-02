@@ -13,6 +13,18 @@ auto run
 auto run -r vm
 ```
 
+### ACE 桌面验收（PLAN-064 B-A07）
+
+使用已构建的候选 `auto-ui-tool`（带 `ace-vue` / `ace-bridge`）运行永久 ACE 验收套件（覆盖固定雷盘揭开/插旗撤旗/坏动作不改棋盘/确定性踩雷判负与复位、三档动态网格切换、双实例隔离、关闭/延迟输入/重开生命期与旧引擎名无回退反例）：
+
+```sh
+AUTO_UI_TOOL_BIN=<candidate>/auto-ui-tool.exe python -m unittest discover -s tests -p ace_acceptance.py -v
+```
+
+当前支持格边界：
+- **ACE Iced/AV（包面）**：`tests/ace_acceptance.py` 已在独立 ACE 包面真窗覆盖上述全业务与生命周期 oracle；AutoOS 桌面宿主 `launch:"ace"` 集成与组合切换在 `auto-os` PLAN-064 HOST/ASSEMBLY 跟踪；
+- **ACE Vue（`AUTO_UI_ACE_VUE=1`）**：`auto gen -r vue` 已产出受检 `<AcePackageView />` SFC（31 文件），但上游 `aceBaseDefaults` 对象字面存在双逗号（`,,`）语法缺陷，浏览器构建待上游 `ace_package_sfc` 修复后复验。
+
 前端端口：`17848`。
 
 源码包含原生桌面制品声明；clone 后不附带 exe，使用 `auto build -r rust` 生成后再使用原生制品路径。
